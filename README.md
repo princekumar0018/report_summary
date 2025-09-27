@@ -13,19 +13,6 @@ This project extracts text from uploaded medical reports (scanned or typed) usin
 
 ---
 
-## 📂 Project Structure
-/project-root
-├── controllers/
-│ └── summaryFileController.js # Handles OCR + summary
-├── utils/
-│ └── geminiClient.js # Handles Gemini API call
-├── .env # API keys and configs
-├── package.json
-└── README.md
-
-yaml
-Copy code
-
 ---
 
 ## 🚀 Getting Started
@@ -34,34 +21,19 @@ Copy code
 ```bash
 git clone https://github.com/your-username/medical-report-summarizer.git
 cd medical-report-summarizer
-2. Install dependencies
-bash
-Copy code
-npm install
-3. Set up environment variables
-Create a .env file in the root folder:
+```
 
-env
-Copy code
+### 2. Install dependencies
+npm install
+
+### 3. Set up environment variables
 GEMNI_API_KEY=your_gemini_api_key
 GEMNI_API=https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent
-FOR_FILE_PRESCRIPTION_PROMPT="Summarize the following medical test results into structured JSON with summary and test details:"
-4. Run the server
-bash
-Copy code
+
+### 4. Run the server
 npm run server
-📡 API Endpoint
-POST /api/summary/file
-Request: multipart/form-data (file upload)
 
-file: The medical report file (PDF/Image)
-
-Response: JSON object with summary + test results.
-
-Example Response:
-
-json
-Copy code
+### Example Response:
 {
   "summary": "CBC results show a low hemoglobin level and a high white blood cell count.",
   "test_results": [
@@ -79,7 +51,10 @@ Copy code
     }
   ]
 }
-🛠 Tech Stack
+
+
+### 🛠 Tech Stack
+
 Node.js + Express (Backend)
 
 Tesseract.js (OCR)
@@ -90,5 +65,8 @@ Multer (File uploads)
 
 dotenv (Environment variables)
 
-🤝 Contributing
-Pull requests are welcome! For major changes, please open an issue first to discuss what you’d like to change.
+
+### 📜 License
+
+This project is licensed under the MIT License.
+
